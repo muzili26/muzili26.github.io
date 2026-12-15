@@ -3,26 +3,135 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Mzl26 的个人主页">
   <title>Mzl26</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='10' fill='%23B5342A'/%3E%3Ctext x='50' y='72' font-size='62' text-anchor='middle' fill='%23FAFAF7' font-family='Georgia,serif'%3EM%3C/text%3E%3C/svg%3E">
   <style>
-    body { max-width: 640px; margin: 80px auto; padding: 0 20px;
-           font: 18px/1.7 system-ui, sans-serif; color: #222; }
-    h1 { margin-bottom: 4px; }
-    .sub { color: #666; margin-top: 0; }
-    a { color: #0366d6; text-decoration: none; }
-    a:hover { text-decoration: underline; }
+    :root {
+      --paper: #FAFAF7;
+      --ink: #1B1B1F;
+      --muted: #6E6E74;
+      --seal: #B5342A;
+      --serif: Georgia, "Times New Roman", "Source Han Serif SC", "Noto Serif CJK SC", "Songti SC", SimSun, serif;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; }
+    body {
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      padding: clamp(24px, 5vw, 56px);
+      background: var(--paper);
+      color: var(--ink);
+      font: 16px/1.75 system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;
+    }
+    ::selection { background: var(--seal); color: var(--paper); }
+
+    main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      width: min(100%, 680px);
+      margin: 0 auto;
+    }
+
+    .name {
+      display: inline-flex;
+      align-items: flex-start;
+      gap: 0.12em;
+      margin: 0;
+      font-family: var(--serif);
+      font-weight: 500;
+      font-size: clamp(56px, 14vw, 124px);
+      line-height: 0.95;
+      letter-spacing: -0.04em;
+      animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    }
+
+    .seal {
+      flex: none;
+      width: 0.36em;
+      height: 0.36em;
+      margin-top: 0.14em;
+      display: grid;
+      place-items: center;
+      border-radius: 3px;
+      background: var(--seal);
+      color: var(--paper);
+      font-size: 0.9em;
+      font-family: var(--serif);
+      transform: rotate(-5deg);
+      animation: stamp 0.5s 0.35s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+    }
+
+    .intro {
+      max-width: 42ch;
+      margin: clamp(24px, 4vw, 40px) 0 0;
+      font-size: clamp(16px, 2.2vw, 19px);
+      animation: rise 0.7s 0.08s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    }
+    .intro .dim { color: var(--muted); }
+
+    .links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 28px;
+      margin-top: clamp(32px, 5vw, 56px);
+      animation: rise 0.7s 0.16s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    }
+    .links a {
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 15px;
+      padding-bottom: 2px;
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.2s ease;
+    }
+    .links a:hover { border-color: currentColor; }
+    .links a:focus-visible,
+    a:focus-visible {
+      outline: 2px solid var(--seal);
+      outline-offset: 4px;
+      border-radius: 2px;
+    }
+
+    footer {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      width: min(100%, 680px);
+      margin: 0 auto;
+      padding-top: 20px;
+      border-top: 1px solid color-mix(in srgb, var(--ink) 10%, transparent);
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(14px); }
+    }
+    @keyframes stamp {
+      from { opacity: 0; transform: rotate(-16deg) scale(1.8); }
+      to   { opacity: 1; transform: rotate(-5deg) scale(1); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
   </style>
 </head>
 <body>
-  <h1>Mzl26</h1>
-  <p class="sub">一句话介绍自己。</p>
-
-  <p>这里是我的个人主页，之后会放项目、文章和联系方式。</p>
-
-  <h2>链接</h2>
-  <ul>
-    <li><a href="https://github.com/Mzl26">GitHub</a></li>
-    <li><a href="mailto:you@example.com">邮箱</a></li>
-  </ul>
+  <main>
+    <h1 class="name">Mzl26<span class="seal" aria-hidden="true">M</span></h1>
+    <p class="intro">开发者。这个主页刚搭起来，之后会放上项目、文章和联系方式。<span class="dim">慢慢补。</span></p>
+    <nav class="links" aria-label="联系">
+      <a href="https://github.com/Mzl26">GitHub</a>
+      <a href="mailto:you@example.com">邮箱</a>
+    </nav>
+  </main>
+  <footer>
+    <span>© 2026 Mzl26</span>
+    <span>GitHub Pages</span>
+  </footer>
 </body>
 </html>
