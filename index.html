@@ -271,10 +271,10 @@
             let r = 0;
             for (const rp of ripples) {
               const age = now - rp.t;
-              if (age > 1400) continue;
+              if (age > rp.life) continue;
               const rx = x - rp.x, ry = y - rp.y;
-              const dd = Math.abs(Math.sqrt(rx * rx + ry * ry) - age * 0.45);
-              if (dd < 70) r = Math.max(r, (1 - dd / 70) * (1 - age / 1400));
+              const dd = Math.abs(Math.sqrt(rx * rx + ry * ry) - age * rp.speed);
+              if (dd < 70) r = Math.max(r, (1 - dd / 70) * (1 - age / rp.life));
             }
             const k = Math.max(t, r);
             if (k < 0.02) {
@@ -294,7 +294,7 @@
           ctx.fillStyle = `rgba(${mix(INK, r > t ? RED : BLUE, k)}, ${0.09 + k * 0.72})`;
           ctx.fill();
         }
-        ripples = ripples.filter((rp) => now - rp.t < 1400);
+        ripples = ripples.filter((rp) => now - rp.t < rp.life);
       }
 
       function frame(now) {
@@ -326,7 +326,7 @@
 
         tx = e.clientX; ty = e.clientY;
         if (!moved) { px = tx; py = ty; moved = true; }
-        ripples.push({ x: e.clientX, y: e.clientY, t: performance.now() });
+        ripples.push({ x: e.clientX, y: e.clientY, t: performance.now(), life: 1400, speed: 0.45 });
         if (ripples.length > 6) ripples.shift();
         start();
 
@@ -346,6 +346,10 @@
       });
 
       resize();
+
+      // one ink wash across the page on load
+      ripples.push({ x: W / 2, y: H * 0.42, t: performance.now(), life: 3200, speed: 0.5 });
+      start();
     }
 
     // magnetic pills
