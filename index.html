@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Mzl26 的个人主页">
   <title>Mzl26</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='10' fill='%232937E8'/%3E%3Ctext x='50' y='72' font-size='62' text-anchor='middle' fill='%23F2EDE2' font-family='Arial,sans-serif' font-weight='900'%3EM%3C/text%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='10' fill='%232E5BFF'/%3E%3Ctext x='50' y='72' font-size='62' text-anchor='middle' fill='%23F6F8FA' font-family='Arial,sans-serif' font-weight='900'%3EM%3C/text%3E%3C/svg%3E">
   <style>
     :root {
-      --paper: #F2EDE2;
-      --ink: #17130E;
-      --blue: #2937E8;
-      --red: #EE3D28;
+      --paper: #F6F8FA;
+      --ink: #16202B;
+      --blue: #2E5BFF;
+      --steel: #5C7AA8;
       --display: "Helvetica Neue", "Arial Black", Arial, "Microsoft YaHei", sans-serif;
     }
     * { box-sizing: border-box; }
@@ -32,7 +32,7 @@
       inset: 0;
       z-index: 2;
       pointer-events: none;
-      opacity: .18;
+      opacity: .12;
       mix-blend-mode: multiply;
       background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
     }
@@ -73,7 +73,7 @@
       font-weight: 700;
       letter-spacing: .18em;
     }
-    .kicker .dot { color: var(--red); }
+    .kicker .dot { color: var(--blue); }
 
     .badge {
       flex: none;
@@ -117,7 +117,7 @@
       margin: clamp(24px, 4vh, 40px) 0 0;
       font-size: clamp(15px, 1.6vw, 18px);
     }
-    .intro .mark { color: var(--red); font-weight: 700; }
+    .intro .mark { color: var(--blue); font-weight: 700; }
 
     .links {
       display: flex;
@@ -143,7 +143,7 @@
     }
     .pill:hover { box-shadow: 2px 2px 0 var(--ink); }
     .pill.solid { background: var(--blue); color: var(--paper); }
-    .pill:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
+    .pill:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
 
     .band {
       position: relative;
@@ -209,7 +209,7 @@
           <text font-size="10.5" letter-spacing="1">
             <textPath href="#ring" textLength="276">个人主页 · PERSONAL SITE · 2026 ·</textPath>
           </text>
-          <path d="M60 39 L64.6 55.4 L81 60 L64.6 64.6 L60 81 L55.4 64.6 L39 60 L55.4 55.4 Z" fill="var(--red)"/>
+          <path d="M60 39 L64.6 55.4 L81 60 L64.6 64.6 L60 81 L55.4 64.6 L39 60 L55.4 55.4 Z" fill="var(--blue)"/>
         </svg>
       </div>
     </header>
@@ -240,7 +240,7 @@
       const canvas = document.querySelector(".dots");
       const ctx = canvas.getContext("2d");
       const GAP = 26, REACH = 190, TAU = Math.PI * 2;
-      const INK = [23, 19, 14], BLUE = [41, 55, 232], RED = [238, 61, 40];
+      const INK = [22, 32, 43], BLUE = [46, 91, 255], STEEL = [92, 122, 168];
       const SPARK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 L13.8 10.2 L22 12 L13.8 13.8 L12 22 L10.2 13.8 L2 12 L10.2 10.2 Z" fill="currentColor"/></svg>';
       let W = 0, H = 0;
       let px = -1e4, py = -1e4, tx = px, ty = py, moved = false;
@@ -285,13 +285,13 @@
             }
           }
         }
-        ctx.fillStyle = "rgba(23, 19, 14, .09)";
+        ctx.fillStyle = "rgba(22, 32, 43, .09)";
         ctx.fill();
         for (const [x, y, dx, dy, d, t, r, k] of lit) {
           const push = (t * 5) / (d || 1);
           ctx.beginPath();
           ctx.arc(x + dx * push, y + dy * push, 1.1 + k * 2.4, 0, TAU);
-          ctx.fillStyle = `rgba(${mix(INK, r > t ? RED : BLUE, k)}, ${0.09 + k * 0.72})`;
+          ctx.fillStyle = `rgba(${mix(INK, r > t ? STEEL : BLUE, k)}, ${0.09 + k * 0.72})`;
           ctx.fill();
         }
         ripples = ripples.filter((rp) => now - rp.t < rp.life);
@@ -336,7 +336,7 @@
         s.innerHTML = SPARK;
         s.style.left = e.clientX + "px";
         s.style.top = e.clientY + "px";
-        s.style.color = Math.random() < .5 ? "var(--blue)" : "var(--red)";
+        s.style.color = Math.random() < .5 ? "var(--blue)" : "var(--steel)";
         s.style.fontSize = 18 + Math.random() * 20 + "px";
         s.style.setProperty("--rot", Math.random() * 70 - 35 + "deg");
         document.body.appendChild(s);
