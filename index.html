@@ -5,14 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Mzl26 的个人主页">
   <title>Mzl26</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='10' fill='%23B5342A'/%3E%3Ctext x='50' y='72' font-size='62' text-anchor='middle' fill='%23FAFAF7' font-family='Georgia,serif'%3EM%3C/text%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='10' fill='%232937E8'/%3E%3Ctext x='50' y='72' font-size='62' text-anchor='middle' fill='%23F2EDE2' font-family='Arial,sans-serif' font-weight='900'%3EM%3C/text%3E%3C/svg%3E">
   <style>
     :root {
-      --paper: #FAFAF7;
-      --ink: #1B1B1F;
-      --muted: #6E6E74;
-      --seal: #B5342A;
-      --serif: Georgia, "Times New Roman", "Source Han Serif SC", "Noto Serif CJK SC", "Songti SC", SimSun, serif;
+      --paper: #F2EDE2;
+      --ink: #17130E;
+      --blue: #2937E8;
+      --red: #EE3D28;
+      --display: "Helvetica Neue", "Arial Black", Arial, "Microsoft YaHei", sans-serif;
     }
     * { box-sizing: border-box; }
     html, body { margin: 0; }
@@ -20,118 +20,346 @@
       min-height: 100dvh;
       display: flex;
       flex-direction: column;
-      padding: clamp(24px, 5vw, 56px);
       background: var(--paper);
       color: var(--ink);
-      font: 16px/1.75 system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;
+      font: 16px/1.7 system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;
+      overflow-x: hidden;
     }
-    ::selection { background: var(--seal); color: var(--paper); }
+    /* print grain */
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      opacity: .18;
+      mix-blend-mode: multiply;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+    ::selection { background: var(--blue); color: var(--paper); }
+
+    /* dot-matrix ink field */
+    .dots {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+    }
 
     main {
+      position: relative;
+      z-index: 1;
       flex: 1;
+      width: 100%;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: clamp(20px, 4.5vw, 56px);
+      padding-bottom: clamp(32px, 6vh, 72px);
       display: flex;
       flex-direction: column;
       justify-content: center;
-      width: min(100%, 680px);
-      margin: 0 auto;
     }
+
+    .top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .kicker {
+      margin: 0;
+      padding-top: 6px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: .18em;
+    }
+    .kicker .dot { color: var(--red); }
+
+    .badge {
+      flex: none;
+      width: clamp(88px, 11vw, 128px);
+      transform: rotate(-8deg);
+    }
+    .badge svg { display: block; width: 100%; height: auto; }
+    .badge text { fill: var(--ink); font-family: inherit; font-weight: 600; }
 
     .name {
-      display: inline-flex;
-      align-items: flex-start;
-      gap: 0.12em;
-      margin: 0;
-      font-family: var(--serif);
-      font-weight: 500;
-      font-size: clamp(56px, 14vw, 124px);
-      line-height: 0.95;
-      letter-spacing: -0.04em;
-      animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+      position: relative;
+      margin: clamp(24px, 5vh, 56px) 0 0;
+      font-family: var(--display);
+      font-weight: 900;
+      font-size: clamp(72px, 19vw, 210px);
+      line-height: .82;
+      letter-spacing: -.045em;
+      cursor: default;
+      user-select: none;
+      color: transparent;
+      background-image: radial-gradient(circle, var(--ink) 1.3px, transparent 1.5px);
+      background-size: 5px 5px;
+      -webkit-background-clip: text;
+      background-clip: text;
     }
-
-    .seal {
-      flex: none;
-      width: 0.36em;
-      height: 0.36em;
-      margin-top: 0.14em;
-      display: grid;
-      place-items: center;
-      border-radius: 3px;
-      background: var(--seal);
-      color: var(--paper);
-      font-size: 0.9em;
-      font-family: var(--serif);
-      transform: rotate(-5deg);
-      animation: stamp 0.5s 0.35s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+    .name::before {
+      content: attr(data-text);
+      position: absolute;
+      left: .035em;
+      top: .03em;
+      z-index: -1;
+      color: var(--blue);
+      opacity: .45;
+      mix-blend-mode: multiply;
+      transition: left .3s ease, top .3s ease;
     }
+    .name:hover::before { left: .075em; top: .06em; }
 
     .intro {
-      max-width: 42ch;
-      margin: clamp(24px, 4vw, 40px) 0 0;
-      font-size: clamp(16px, 2.2vw, 19px);
-      animation: rise 0.7s 0.08s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+      max-width: 46ch;
+      margin: clamp(24px, 4vh, 40px) 0 0;
+      font-size: clamp(15px, 1.6vw, 18px);
     }
-    .intro .dim { color: var(--muted); }
+    .intro .mark { color: var(--red); font-weight: 700; }
 
     .links {
       display: flex;
       flex-wrap: wrap;
-      gap: 28px;
-      margin-top: clamp(32px, 5vw, 56px);
-      animation: rise 0.7s 0.16s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-    }
-    .links a {
-      color: var(--ink);
-      text-decoration: none;
-      font-size: 15px;
-      padding-bottom: 2px;
-      border-bottom: 1px solid transparent;
-      transition: border-color 0.2s ease;
-    }
-    .links a:hover { border-color: currentColor; }
-    .links a:focus-visible,
-    a:focus-visible {
-      outline: 2px solid var(--seal);
-      outline-offset: 4px;
-      border-radius: 2px;
-    }
-
-    footer {
-      display: flex;
-      justify-content: space-between;
       gap: 16px;
-      width: min(100%, 680px);
-      margin: 0 auto;
-      padding-top: 20px;
-      border-top: 1px solid color-mix(in srgb, var(--ink) 10%, transparent);
-      color: var(--muted);
-      font-size: 13px;
+      margin-top: clamp(28px, 5vh, 48px);
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: .5em;
+      padding: .55em 1.2em;
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      background: var(--paper);
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 15px;
+      text-decoration: none;
+      box-shadow: 4px 4px 0 var(--ink);
+      transition: transform .15s ease, box-shadow .15s ease, background .15s ease, color .15s ease;
+      will-change: transform;
+    }
+    .pill:hover { box-shadow: 2px 2px 0 var(--ink); }
+    .pill.solid { background: var(--blue); color: var(--paper); }
+    .pill:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
+
+    .band {
+      position: relative;
+      z-index: 1;
+      border-top: 2px solid var(--ink);
+      background: var(--blue);
+      color: var(--paper);
+      overflow: hidden;
+    }
+    .band-track {
+      display: flex;
+      width: max-content;
+      animation: marquee 32s linear infinite;
+    }
+    .band:hover .band-track { animation-play-state: paused; }
+    .band-half {
+      display: flex;
+      gap: 2.5rem;
+      padding: 9px 0;
+      padding-right: 2.5rem;
+      white-space: nowrap;
+      font-weight: 800;
+      font-size: 14px;
+      letter-spacing: .12em;
     }
 
-    @keyframes rise {
-      from { opacity: 0; transform: translateY(14px); }
+    /* click stamps */
+    .stamp {
+      position: fixed;
+      z-index: 3;
+      pointer-events: none;
+      translate: -50% -50%;
+      rotate: var(--rot, 0deg);
+      animation: stamp-in .35s cubic-bezier(.2, 1.4, .4, 1) both,
+                 stamp-out .6s ease 1.6s both;
     }
-    @keyframes stamp {
-      from { opacity: 0; transform: rotate(-16deg) scale(1.8); }
-      to   { opacity: 1; transform: rotate(-5deg) scale(1); }
-    }
+    .stamp svg { display: block; width: 1em; height: 1em; }
+
+    @keyframes marquee { to { transform: translateX(-50%); } }
+    @keyframes stamp-in { from { scale: 2.2; opacity: 0; } to { scale: 1; opacity: 1; } }
+    @keyframes stamp-out { to { scale: .8; opacity: 0; } }
+
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+    @media (max-width: 560px) {
+      .badge { width: 72px; }
+      .kicker { padding-top: 0; }
     }
   </style>
 </head>
 <body>
+  <canvas class="dots" aria-hidden="true"></canvas>
+
   <main>
-    <h1 class="name">Mzl26<span class="seal" aria-hidden="true">M</span></h1>
-    <p class="intro">开发者。这个主页刚搭起来，之后会放上项目、文章和联系方式。<span class="dim">慢慢补。</span></p>
+    <header class="top">
+      <p class="kicker">开发者 <span class="dot">✳</span> 个人主页</p>
+      <div class="badge" aria-hidden="true">
+        <svg viewBox="0 0 120 120">
+          <defs>
+            <path id="ring" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"/>
+          </defs>
+          <text font-size="10.5" letter-spacing="1">
+            <textPath href="#ring" textLength="276">个人主页 · PERSONAL SITE · 2026 ·</textPath>
+          </text>
+          <path d="M60 39 L64.6 55.4 L81 60 L64.6 64.6 L60 81 L55.4 64.6 L39 60 L55.4 55.4 Z" fill="var(--red)"/>
+        </svg>
+      </div>
+    </header>
+
+    <h1 class="name" data-text="MZL26">MZL26</h1>
+
+    <p class="intro">开发者。在互联网上留个位置，放点作品和想法。 <span class="mark">✳</span></p>
+
     <nav class="links" aria-label="联系">
-      <a href="https://github.com/Mzl26">GitHub</a>
-      <a href="mailto:you@example.com">邮箱</a>
+      <a class="pill solid" href="https://github.com/Mzl26">GitHub</a>
+      <a class="pill" href="mailto:you@example.com">邮箱</a>
     </nav>
   </main>
-  <footer>
-    <span>© 2026 Mzl26</span>
-    <span>GitHub Pages</span>
+
+  <footer class="band" aria-hidden="true">
+    <div class="band-track">
+      <div class="band-half"><span>MZL26</span><span>✳</span><span>2026</span><span>✳</span><span>MZL26</span><span>✳</span><span>2026</span><span>✳</span><span>MZL26</span><span>✳</span><span>2026</span><span>✳</span></div>
+      <div class="band-half"><span>MZL26</span><span>✳</span><span>2026</span><span>✳</span><span>MZL26</span><span>✳</span><span>2026</span><span>✳</span><span>MZL26</span><span>✳</span><span>2026</span><span>✳</span></div>
+    </div>
   </footer>
+
+  <script>
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const fine = matchMedia("(pointer: fine)").matches;
+
+    // dot-matrix ink field + click stamps
+    if (!reduce) {
+      const canvas = document.querySelector(".dots");
+      const ctx = canvas.getContext("2d");
+      const GAP = 26, REACH = 190, TAU = Math.PI * 2;
+      const INK = [23, 19, 14], BLUE = [41, 55, 232], RED = [238, 61, 40];
+      const SPARK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 L13.8 10.2 L22 12 L13.8 13.8 L12 22 L10.2 13.8 L2 12 L10.2 10.2 Z" fill="currentColor"/></svg>';
+      let W = 0, H = 0;
+      let px = -1e4, py = -1e4, tx = px, ty = py, moved = false;
+      let ripples = [];
+      let running = false, lastMove = 0;
+
+      const mix = (a, b, t) =>
+        a.map((v, i) => Math.round(v + (b[i] - v) * t)).join(", ");
+
+      function resize() {
+        const dpr = Math.min(devicePixelRatio || 1, 2);
+        W = innerWidth; H = innerHeight;
+        canvas.width = W * dpr; canvas.height = H * dpr;
+        canvas.style.width = W + "px"; canvas.style.height = H + "px";
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        if (!running) draw(performance.now());
+      }
+
+      function draw(now) {
+        ctx.clearRect(0, 0, W, H);
+        const lit = [];
+        ctx.beginPath();
+        for (let y = GAP / 2; y < H; y += GAP) {
+          for (let x = GAP / 2; x < W; x += GAP) {
+            const dx = x - px, dy = y - py;
+            const d = Math.sqrt(dx * dx + dy * dy);
+            const t = d < REACH ? 1 - d / REACH : 0;
+            let r = 0;
+            for (const rp of ripples) {
+              const age = now - rp.t;
+              if (age > 1400) continue;
+              const rx = x - rp.x, ry = y - rp.y;
+              const dd = Math.abs(Math.sqrt(rx * rx + ry * ry) - age * 0.45);
+              if (dd < 70) r = Math.max(r, (1 - dd / 70) * (1 - age / 1400));
+            }
+            const k = Math.max(t, r);
+            if (k < 0.02) {
+              ctx.moveTo(x + 1.1, y);
+              ctx.arc(x, y, 1.1, 0, TAU);
+            } else {
+              lit.push([x, y, dx, dy, d, t, r, k]);
+            }
+          }
+        }
+        ctx.fillStyle = "rgba(23, 19, 14, .09)";
+        ctx.fill();
+        for (const [x, y, dx, dy, d, t, r, k] of lit) {
+          const push = (t * 5) / (d || 1);
+          ctx.beginPath();
+          ctx.arc(x + dx * push, y + dy * push, 1.1 + k * 2.4, 0, TAU);
+          ctx.fillStyle = `rgba(${mix(INK, r > t ? RED : BLUE, k)}, ${0.09 + k * 0.72})`;
+          ctx.fill();
+        }
+        ripples = ripples.filter((rp) => now - rp.t < 1400);
+      }
+
+      function frame(now) {
+        px += (tx - px) * 0.12;
+        py += (ty - py) * 0.12;
+        draw(now);
+        if (ripples.length || now - lastMove < 700 || Math.hypot(tx - px, ty - py) > 0.5)
+          requestAnimationFrame(frame);
+        else running = false;
+      }
+
+      function start() {
+        if (running) return;
+        running = true;
+        requestAnimationFrame(frame);
+      }
+
+      addEventListener("resize", resize);
+      addEventListener("pointermove", (e) => {
+        tx = e.clientX; ty = e.clientY;
+        if (!moved) { px = tx; py = ty; moved = true; }
+        lastMove = performance.now();
+        start();
+      }, { passive: true });
+
+      addEventListener("pointerdown", (e) => {
+        if (e.pointerType === "mouse" && e.button !== 0) return;
+        if (e.target.closest("a")) return;
+
+        tx = e.clientX; ty = e.clientY;
+        if (!moved) { px = tx; py = ty; moved = true; }
+        ripples.push({ x: e.clientX, y: e.clientY, t: performance.now() });
+        if (ripples.length > 6) ripples.shift();
+        start();
+
+        const s = document.createElement("span");
+        s.className = "stamp";
+        s.setAttribute("aria-hidden", "true");
+        s.innerHTML = SPARK;
+        s.style.left = e.clientX + "px";
+        s.style.top = e.clientY + "px";
+        s.style.color = Math.random() < .5 ? "var(--blue)" : "var(--red)";
+        s.style.fontSize = 18 + Math.random() * 20 + "px";
+        s.style.setProperty("--rot", Math.random() * 70 - 35 + "deg");
+        document.body.appendChild(s);
+        s.addEventListener("animationend", (ev) => { if (ev.animationName === "stamp-out") s.remove(); });
+        const all = document.querySelectorAll(".stamp");
+        if (all.length > 24) all[0].remove();
+      });
+
+      resize();
+    }
+
+    // magnetic pills
+    if (!reduce && fine) {
+      document.querySelectorAll(".pill").forEach((el) => {
+        el.addEventListener("pointermove", (e) => {
+          const r = el.getBoundingClientRect();
+          const dx = e.clientX - (r.left + r.width / 2);
+          const dy = e.clientY - (r.top + r.height / 2);
+          el.style.transform = `translate(${dx * .18}px, ${dy * .18}px)`;
+        });
+        el.addEventListener("pointerleave", () => { el.style.transform = ""; });
+      });
+    }
+  </script>
 </body>
 </html>
